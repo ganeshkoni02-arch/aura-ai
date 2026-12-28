@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aura AI - Personal Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <h2>Aura AI</h2>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            + New Chat
+        </button>
+
+        <div class="sidebar-text">
+            <p>YOUR PERSONAL AI</p>
+            <span>Ask anything. Discover everything.</span>
+        </div>
+
+        <div class="sidebar-footer">
+            <span>✦ Powered by Gemini</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Chat -->
+
+    <main class="main">
+
+        <header class="header">
+
+            <div>
+                <h3>Aura AI Assistant</h3>
+                <p>
+                    <span class="status"></span>
+                    Ready to help you
+                </p>
+            </div>
+
+            <button id="clearChat" class="clear-btn">
+                Clear Chat
+            </button>
+
+        </header>
+
+
+        <!-- Chat Messages -->
+
+        <section class="chat-box" id="chatBox">
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>Hello! I'm Aura AI.</h1>
+
+                <p>
+                    Your personal AI assistant.
+                    What would you like to know today?
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="suggest('Explain artificial intelligence')">
+                        ✨ Explain AI
+                    </button>
+
+                    <button onclick="suggest('Teach me Python programming')">
+                        💻 Learn Programming
+                    </button>
+
+                    <button onclick="suggest('Give me five unique business ideas')">
+                        💡 Generate Ideas
+                    </button>
+
+                    <button onclick="suggest('Explain science in simple words')">
+                        📚 Learn Science
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Input Area -->
+
+        <div class="input-area">
+
+            <div class="input-box">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Message Aura AI..."
+                    rows="1">
+                </textarea>
+
+                <button id="sendBtn" onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+            <p class="disclaimer">
+                Aura AI can make mistakes. Verify important information.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
